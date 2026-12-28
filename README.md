@@ -1,53 +1,25 @@
-# Sistema de Busca Otimizado para Catálogo de Produtos - MegaStore
+# MegaStore Search
 
-## 📌 Descrição do Projeto
-Este projeto implementa um sistema de busca otimizado para um catálogo de produtos utilizando a linguagem Rust. O objetivo é melhorar a eficiência das buscas em grandes volumes de dados, proporcionando resultados rápidos e precisos.
+Busca em catálogo de produtos, por nome e por categoria, feita em **Rust**. Projeto acadêmico da UniFECAF.
 
-## 🚀 Tecnologias Utilizadas
-- Rust
-- HashMap (estrutura de dados)
-- Cargo (gerenciador de pacotes e build)
+## Como funciona
 
-## ⚙️ Como Executar o Projeto
+- **Por nome:** um índice em `HashMap` leva do nome direto à lista de produtos, em tempo médio O(1).
+- **Por categoria:** percorre o catálogo e compara sem diferenciar maiúsculas de minúsculas, em O(n).
 
-1. Clone o repositório: https://github.com/t1ctack/megastore-search.git
-2. Acesse a pasta: cd megastore-search
-3. Execute o projeto: cargo run
+## Como executar
 
-## 🧪 Como Executar os Testes
-cargo test
+```bash
+git clone https://github.com/t1ctack/megastore-search.git
+cd megastore-search
+cargo run
+```
 
-## 🔍 Exemplos de Uso
+O programa pede um nome e depois uma categoria. O catálogo de exemplo tem `Notebook` e `Camisa`, nas categorias `Eletrônicos`, `Informática` e `Vestuário`.
 
-O sistema permite buscar produtos por:
-- Nome
-- Categoria
+## Organização
 
-Exemplo:
-- Buscar por "Notebook"
-- Buscar por "Eletrônicos"
-
-## 🏗️ Arquitetura do Sistema
-
-O sistema é composto por:
-- Estrutura `Produto`
-- Índice baseado em `HashMap`
-- Funções de busca por nome e categoria
-
-## 📊 Estruturas de Dados e Algoritmos
-
-Foi utilizado:
-- **HashMap** para indexação de produtos (busca O(1))
-- Vetores (`Vec`) para armazenar listas de produtos
-
-## ⚡ Desempenho e Escalabilidade
-
-O uso de HashMap permite buscas rápidas, mesmo com grandes volumes de dados. A solução é escalável e pode crescer junto com o catálogo da MegaStore.
-
-## 🤝 Contribuições
-
-Projeto acadêmico, sem contribuições externas.
-
-## 📄 Licença
-
-Uso educacional.
+| Arquivo | O que tem |
+|---|---|
+| `src/main.rs` | Estrutura `Produto`, índice, funções de busca e entrada pelo terminal |
+| `src/tests/busca_test.rs` | Casos de teste das duas buscas |
