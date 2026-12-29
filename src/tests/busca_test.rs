@@ -1,26 +1,4 @@
-use std::collections::HashMap;
-
-#[derive(Debug, Clone, PartialEq)]
-struct Produto {
-    id: u32,
-    nome: String,
-    categoria: String,
-}
-
-fn buscar_produto(indice: &HashMap<String, Vec<Produto>>, nome: &str) -> Vec<Produto> {
-    match indice.get(nome) {
-        Some(produtos) => produtos.clone(),
-        None => Vec::new(),
-    }
-}
-
-fn buscar_por_categoria(produtos: &Vec<Produto>, categoria: &str) -> Vec<Produto> {
-    produtos
-        .iter()
-        .filter(|p| p.categoria.to_lowercase() == categoria.to_lowercase())
-        .cloned()
-        .collect()
-}
+use super::*;
 
 #[test]
 fn teste_busca_por_nome() {

@@ -1,6 +1,10 @@
 use std::collections::HashMap;
 use std::io;
 
+#[cfg(test)]
+#[path = "tests/busca_test.rs"]
+mod busca_test;
+
 #[derive(Debug, Clone, PartialEq)]
 struct Produto {
     id: u32,

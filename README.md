@@ -15,6 +15,8 @@ cd megastore-search
 cargo run
 ```
 
+Para rodar os testes, use `cargo test`.
+
 O programa pede um nome e depois uma categoria. O catálogo de exemplo tem `Notebook` e `Camisa`, nas categorias `Eletrônicos`, `Informática` e `Vestuário`.
 
 ## Organização
